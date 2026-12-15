@@ -1,0 +1,28 @@
+header .brand>img{display:block;width:162px;max-width:100%;height:auto}
+@media(min-width:851px){header{padding-block:7px}html{scroll-padding-top:135px}}
+@media(max-width:850px){header .brand>img{width:144px}html{scroll-padding-top:126px}}
+@media(max-width:600px){header .brand>img{width:130px}header .site-nav a{padding-block:8px 6px}html{scroll-padding-top:113px}}
+footer .contact-inline{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;color:#fff;max-width:100%;line-height:1.4}
+footer .contact-inline svg{width:18px;height:18px;flex:none;fill:none;stroke:#ff851f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+footer .contact-inline:hover span{text-decoration:underline;text-underline-offset:4px}
+footer .contact-inline:focus-visible{outline:2px solid #ff851f;outline-offset:4px}
+.footer-contact-list{display:grid;gap:9px;justify-items:start}
+.footer-main .footer-contact-list a{margin:0;display:inline-flex}
+.quote-dialog{width:min(calc(100% - 24px),560px);max-height:calc(100dvh - 24px);padding:clamp(16px,4vw,28px);border:1px solid #dce3ec;border-radius:16px;color:#10234a;box-shadow:0 16px 64px #07163059}
+.quote-dialog::backdrop{background:#071630bc}
+html:has(.quote-dialog[open]){overflow:hidden}
+.quote-top{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.quote-top h2{margin:0;font-size:clamp(25px,4vw,33px)}
+.quote-close{border:0;background:#edf2f8;color:#10234a;font-size:25px;line-height:1;border-radius:8px;width:42px;height:42px;flex:none;cursor:pointer}
+.quote-form{display:grid;gap:12px;margin-top:16px}
+.quote-form label{display:grid;gap:6px;font-weight:700;font-size:14px;min-width:0}
+.quote-form input,.quote-form select,.quote-form textarea{width:100%;min-width:0;padding:10px 11px;border:1px solid #a9b7cc;border-radius:8px;background:white;color:#10234a;font:inherit;font-size:16px;font-weight:400}
+.quote-form textarea{resize:vertical;min-height:82px}
+.quote-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quote-actions{display:flex;flex-wrap:wrap;gap:8px}
+.quote-actions .btn{border:1px solid transparent;cursor:pointer;text-align:center;font-size:14px;padding:12px 13px}
+.quote-actions .quote-wa{background:#167b43;color:white}
+.quote-actions .btn:disabled{opacity:.6;cursor:wait}
+.quote-status{margin:0;font-size:13px;line-height:1.45;color:#40516b}
+.quote-dialog :focus-visible{outline:2px solid #a94b00;outline-offset:3px}
+@media(max-width:480px){.quote-grid{grid-template-columns:1fr}.quote-actions>*{flex:1 0 100%}}
