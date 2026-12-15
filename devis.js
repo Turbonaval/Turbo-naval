@@ -8,6 +8,8 @@
   const status = document.querySelector('#quote-status');
   const endpoint = form.dataset.endpoint.trim();
   const online = /^https:\/\/formspree\.io\/f\/[a-z0-9]+$/i.test(endpoint);
+  const service = form.elements.namedItem('service');
+  const whatsApp = form.querySelector('.quote-wa');
   const recipient = 'kibirturbonaval@gmail.com';
   if (online) {
     submit.textContent = 'Envoyer la demande';
@@ -19,6 +21,10 @@
     event.preventDefault();
     if (!dialog.open) {
       opener = trigger;
+      if (service) {
+        service.value = trigger.dataset.quoteService || '';
+        whatsApp.href = trigger.href;
+      }
       dialog.showModal();
     }
   }));
@@ -28,7 +34,7 @@
     event.preventDefault();
     const data = new FormData(form);
     if (!online) {
-      const lines = [['Nom ou société','nom'],['E-mail','email'],['Téléphone','telephone'],['Secteur','secteur']]
+      const lines = [['Nom ou société','nom'],['E-mail','email'],['Téléphone','telephone'],['Secteur','secteur'],['Service demandé','service']]
         .filter(([, key]) => String(data.get(key) || '').trim())
         .map(([label,key]) => label + ' : ' + String(data.get(key)).trim());
       const body = lines.join('\r\n') + '\r\n\r\n' + String(data.get('message')).trim();
@@ -43,7 +49,9 @@
       if (!response.ok) throw new Error('Submission rejected');
       const result = await response.json();
       if (result.ok !== true) throw new Error('Submission unconfirmed');
+      const selectedService = service?.value;
       form.reset();
+      if (service) service.value = selectedService;
       status.textContent = 'Votre demande a été envoyée. Merci !';
     } catch {
       status.textContent = 'Envoi non confirmé. Réessayez ou utilisez WhatsApp.';
