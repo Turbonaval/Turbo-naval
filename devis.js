@@ -1,7 +1,8 @@
 (() => {
   const dialog = document.querySelector('#devis');
-  const trigger = document.querySelector('[data-quote-open]');
-  if (!dialog || !trigger || typeof dialog.showModal !== 'function') return;
+  const triggers = document.querySelectorAll('[data-quote-open]');
+  let opener = null;
+  if (!dialog || !triggers.length || typeof dialog.showModal !== 'function') return;
   const form = dialog.querySelector('form');
   const submit = document.querySelector('#quote-submit');
   const status = document.querySelector('#quote-status');
@@ -13,13 +14,16 @@
     status.textContent = 'Vos coordonnées servent uniquement à vous répondre au sujet de ce devis.';
   }
   submit.disabled = false;
-  trigger.addEventListener('click', event => {
+  triggers.forEach(trigger => trigger.addEventListener('click', event => {
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
-    if (!dialog.open) dialog.showModal();
-  });
+    if (!dialog.open) {
+      opener = trigger;
+      dialog.showModal();
+    }
+  }));
   dialog.querySelector('[data-quote-close]').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => trigger.focus({preventScroll:true}));
+  dialog.addEventListener('close', () => opener?.focus({preventScroll:true}));
   form.addEventListener('submit', async event => {
     event.preventDefault();
     const data = new FormData(form);
