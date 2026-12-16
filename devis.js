@@ -26,6 +26,7 @@
         whatsApp.href = trigger.href;
       }
       dialog.showModal();
+      document.dispatchEvent(new CustomEvent('tn-quote-opened', {detail:{category:service?.value || ''}}));
     }
   }));
   dialog.querySelector('[data-quote-close]').addEventListener('click', () => dialog.close());
@@ -53,6 +54,7 @@
       form.reset();
       if (service) service.value = selectedService;
       status.textContent = 'Votre demande a été envoyée. Merci !';
+      document.dispatchEvent(new CustomEvent('tn-quote-sent', {detail:{category:selectedService || ''}}));
     } catch {
       status.textContent = 'Envoi non confirmé. Réessayez ou utilisez WhatsApp.';
     } finally {
