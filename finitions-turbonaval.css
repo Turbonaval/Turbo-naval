@@ -1,13 +1,18 @@
-footer[data-tn-footer]{padding-top:34px;padding-bottom:72px}
-.tn-footer-logo{display:inline-flex;box-sizing:border-box;align-items:center;justify-content:center;width:104px;max-width:100%;padding:3px 5px;background:#fff;border-radius:9px;box-shadow:0 4px 15px #0003;align-self:start;text-decoration:none}
-.tn-footer-logo img{display:block;max-width:100%;width:100%;height:auto;aspect-ratio:2079/1512;object-fit:contain}
+/* Keep the page canvas navy beyond the footer (including mobile overscroll). */
+html{background:#071630}
+footer[data-tn-footer]{padding-top:28px;padding-bottom:40px;background:#071630}
+.tn-footer-logo{display:inline-flex;box-sizing:border-box;align-items:center;justify-content:center;width:126px;max-width:100%;padding:0;background:transparent;border-radius:0;box-shadow:none;mix-blend-mode:screen;align-self:start;text-decoration:none}
+.tn-footer-logo img{display:block;max-width:100%;width:100%;height:auto;aspect-ratio:2079/1512;object-fit:contain;filter:grayscale(1) invert(1) contrast(1.4) sepia(1) saturate(7) hue-rotate(340deg)}
 footer[data-tn-footer] .footer-main .tn-footer-logo{display:inline-flex;margin:0}
 footer[data-tn-footer] .compact-footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px 24px}
 .tn-footer-copyright{border-top:1px solid #ffffff25;margin-top:20px;padding-top:14px}
 footer[data-tn-footer]>.tn-footer-logo{margin-bottom:16px}
 @media(max-width:700px){
 footer[data-tn-footer] .compact-footer{grid-template-columns:minmax(0,1fr);justify-items:start}
-.tn-footer-logo{width:96px}
+.tn-footer-logo{width:120px}
+footer[data-tn-footer]{padding-top:24px;padding-bottom:28px}
+/* Keep the copyright clear of the fixed WhatsApp button. */
+footer[data-tn-footer] :is(.tn-footer-copyright,.footer-bottom){padding-right:64px;min-height:42px}
 }
 
 .tn-footer-logo:focus-visible,.tn-home-outro .btn:focus-visible{outline:2px solid #d76e16;outline-offset:4px}
