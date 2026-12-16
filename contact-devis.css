@@ -3,9 +3,9 @@ header .brand>img{display:block;width:162px;max-width:100%;height:auto}
 @media(max-width:850px){header .brand>img{width:144px}html{scroll-padding-top:126px}}
 @media(max-width:600px){header .brand>img{width:130px}header .site-nav a{padding-block:8px 6px}html{scroll-padding-top:113px}}
 footer .contact-inline{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;color:#fff;max-width:100%;line-height:1.4}
-footer .contact-inline svg{width:18px;height:18px;flex:none;fill:none;stroke:#ff851f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+footer .contact-inline svg{width:18px;height:18px;flex:none;fill:none;stroke:#f57816;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 footer .contact-inline:hover span{text-decoration:underline;text-underline-offset:4px}
-footer .contact-inline:focus-visible{outline:2px solid #ff851f;outline-offset:4px}
+footer .contact-inline:focus-visible{outline:2px solid #f57816;outline-offset:4px}
 .footer-contact-list{display:grid;gap:9px;justify-items:start}
 .footer-main .footer-contact-list a{margin:0;display:inline-flex}
 .quote-dialog{width:min(calc(100% - 24px),560px);max-height:calc(100dvh - 24px);padding:clamp(16px,4vw,28px);border:1px solid #dce3ec;border-radius:16px;color:#10234a;box-shadow:0 16px 64px #07163059}
@@ -24,5 +24,5 @@ html:has(.quote-dialog[open]){overflow:hidden}
 .quote-actions .quote-wa{background:#167b43;color:white}
 .quote-actions .btn:disabled{opacity:.6;cursor:wait}
 .quote-status{margin:0;font-size:13px;line-height:1.45;color:#40516b}
-.quote-dialog :focus-visible{outline:2px solid #a94b00;outline-offset:3px}
+.quote-dialog :focus-visible{outline:2px solid #f57816;outline-offset:3px}
 @media(max-width:480px){.quote-grid{grid-template-columns:1fr}.quote-actions>*{flex:1 0 100%}}
