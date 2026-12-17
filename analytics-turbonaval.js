@@ -13,7 +13,7 @@
   const cleanURL = location.origin + location.pathname + (qr ? '?' + new URLSearchParams({utm_source:source,utm_medium:'qr',utm_campaign:'turbonaval'}) : '');
   let cleanReferrer = '';
   try { if(document.referrer){const ref=new URL(document.referrer);cleanReferrer=ref.origin === location.origin ? ref.origin+ref.pathname : ref.origin+'/';} } catch {}
-  const categories = new Set(['Vente de turbocompresseurs','Diagnostic et réparation de turbos','Équilibrage statique et dynamique','Microbillage','Décalaminage et nettoyage FAP/CATA','Turbocompresseurs','Pièces de rechange','Demande générale']);
+  const categories = new Set(['Vente de turbocompresseurs','Diagnostic et réparation de turbos','Équilibrage statique et dynamique','Microsablage','Décalaminage et nettoyage FAP/CATA','Turbocompresseurs','Pièces de rechange','Demande générale']);
   function gtag(){ window.dataLayer.push(arguments); }
   function start(){
     if (loaded) return;
