@@ -25,8 +25,9 @@ main .service-top svg{stroke:var(--tn-orange);background:#fff3e9}
 main .service-card>a,.tn-quote-link{color:var(--tn-navy);border:0!important;text-decoration:none!important;font-weight:700;display:inline-flex;align-items:center;gap:7px;align-self:flex-start;padding:4px 0;font-size:15px}
 main .service-card>a span,.tn-quote-link span{color:var(--tn-orange);transition:transform .2s ease}
 main .service-card>a:hover,main .tn-quote-link:hover{color:var(--tn-navy);text-decoration:none!important}
+header .site-nav a{color:var(--tn-navy)}
 header .site-nav a[aria-current="page"],header .site-nav a:hover,header .site-nav a:focus-visible{color:var(--tn-navy);border-bottom-color:var(--tn-orange)}
-.btn:not(.alt):not(.quote-wa){background:var(--tn-orange);color:var(--tn-ink)}
+.btn:not(.alt):not(.quote-wa){background:var(--tn-orange);color:var(--tn-navy)}
 .btn,.quote-dialog,.quote-form input,.quote-form select,.quote-form textarea,.quote-close{border-radius:var(--tn-radius)}
 .btn.alt{background:transparent}
 main .tn-contact-hero{min-height:0;border-top:0;border-bottom:3px solid var(--tn-orange)}
@@ -74,3 +75,18 @@ main .tn-product-assistance h2{font-size:clamp(19px,2.1vw,25px);margin:0 0 6px}
  @keyframes tn-rise{from{opacity:.78;translate:0 9px}to{opacity:1;translate:0 0}}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}main *,header .btn,.btn{animation:none!important;transition:none!important;transform:none!important}}
+
+/* Compact about introduction and contact actions. */
+main .tn-about-story h1{font-size:var(--tn-h2);line-height:1.18;letter-spacing:-.025em;margin:0 0 20px;color:var(--tn-navy)}
+header .tn-contact-toggle{color:var(--tn-navy)}
+.tn-contact-options{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;min-width:0}
+.tn-contact-options .tn-contact-option{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 15px;min-height:46px;border:1px solid var(--tn-border);border-radius:var(--tn-radius);background:white;color:var(--tn-navy);text-decoration:none;font-size:14px;font-weight:700;line-height:1.35;white-space:nowrap;transition:background .2s,border-color .2s}
+.tn-contact-options .tn-contact-option svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--tn-orange);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tn-contact-options .tn-contact-whatsapp svg{stroke:#167b43}
+.tn-contact-options .tn-contact-option[data-quote-open]{background:var(--tn-orange);border-color:var(--tn-orange);color:var(--tn-navy)}
+.tn-contact-options .tn-contact-option[data-quote-open] svg{stroke:currentColor}
+.tn-contact-options .tn-contact-option:not([data-quote-open]):hover{background:#f5f7fa;border-color:#b8c3d3}
+.tn-contact-options .tn-contact-option[data-quote-open]:hover{background:#ed6e0c;border-color:#ed6e0c}
+@media(max-width:970px){main .tn-contact-panel{flex-direction:column;align-items:flex-start;gap:20px}.tn-contact-options{justify-content:flex-start}}
+@media(max-width:480px){.tn-contact-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:9px}.tn-contact-options .tn-contact-option{white-space:normal;text-align:center;padding:12px 8px;font-size:13px}.tn-contact-options .tn-contact-option[data-quote-open]{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.tn-contact-options .tn-contact-option{transition:none}}
