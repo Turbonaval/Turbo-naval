@@ -53,3 +53,6 @@ footer[data-tn-footer] .tn-footer-grid{grid-template-columns:minmax(0,1fr);gap:2
 .tn-footer-contact,.tn-footer-sectors{padding-top:0}
 .tn-footer-sectors ul{display:flex;flex-wrap:wrap;gap:10px 23px}
 }
+
+/* Keep the mobile footer compact; sector links remain available on desktop. */
+@media(max-width:700px){footer[data-tn-footer] .tn-footer-sectors{display:none}}
