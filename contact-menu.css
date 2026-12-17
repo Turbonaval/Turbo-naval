@@ -1,0 +1,14 @@
+/* Header contact disclosure, shared by all pages. */
+header .tn-contact-menu{position:relative;flex:none;margin:0}
+header .tn-contact-toggle{display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;white-space:nowrap;list-style:none;user-select:none}
+header .tn-contact-toggle::-webkit-details-marker{display:none}
+header .tn-contact-toggle::marker{content:""}
+.tn-contact-chevron{width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-4px;flex:none}
+.tn-contact-menu[open] .tn-contact-chevron{transform:rotate(225deg);margin-top:3px}
+header .tn-contact-dropdown{position:absolute;z-index:110;top:calc(100% + 9px);right:0;width:min(242px,calc(100vw - 32px));padding:5px;background:#fff;border:1px solid #dee5ed;border-radius:6px;box-shadow:0 12px 30px #07163024}
+header .tn-contact-dropdown a{display:flex;align-items:center;gap:11px;padding:12px 10px;color:#10234a;text-decoration:none;font-weight:700;font-size:14px;line-height:1.35;border-radius:4px}
+header .tn-contact-dropdown a+a{border-top:1px solid #edf0f4}
+header .tn-contact-dropdown a:hover,header .tn-contact-dropdown a:focus-visible{background:#f5f7fa}
+header .tn-contact-dropdown svg{width:19px;height:19px;stroke:#f57816;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
+header .tn-contact-dropdown .tn-contact-whatsapp svg{stroke:#167b43}
+@media(max-width:480px){header .tn-contact-toggle{gap:7px;padding:10px 11px;font-size:12px}}

@@ -30,7 +30,10 @@
     }
   }));
   dialog.querySelector('[data-quote-close]').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => opener?.focus({preventScroll:true}));
+  dialog.addEventListener('close', () => {
+    const menu = opener?.closest('.tn-contact-menu');
+    (menu && !menu.open ? menu.querySelector('summary') : opener)?.focus({preventScroll:true});
+  });
   form.addEventListener('submit', async event => {
     event.preventDefault();
     const data = new FormData(form);
