@@ -13,7 +13,7 @@
   const recipient = 'kibirturbonaval@gmail.com';
   if (online) {
     submit.textContent = 'Envoyer la demande';
-    status.textContent = 'Vos coordonnées servent uniquement à vous répondre au sujet de ce devis.';
+    status.textContent = '';
   }
   submit.disabled = false;
   triggers.forEach(trigger => trigger.addEventListener('click', event => {
@@ -21,12 +21,14 @@
     event.preventDefault();
     if (!dialog.open) {
       opener = trigger;
+      status.textContent = '';
       if (service) {
-        service.value = trigger.dataset.quoteService || '';
+        const chosen = trigger.dataset.quoteService || '';
+        service.value = chosen === 'Demande générale' ? '' : chosen;
         whatsApp.href = trigger.href;
       }
       dialog.showModal();
-      document.dispatchEvent(new CustomEvent('tn-quote-opened', {detail:{category:service?.value || ''}}));
+      document.dispatchEvent(new CustomEvent('tn-quote-opened', {detail:{category:trigger.dataset.quoteService || 'Demande générale'}}));
     }
   }));
   dialog.querySelector('[data-quote-close]').addEventListener('click', () => dialog.close());
@@ -54,10 +56,11 @@
       const result = await response.json();
       if (result.ok !== true) throw new Error('Submission unconfirmed');
       const selectedService = service?.value;
+      const category = opener?.dataset.quoteService || 'Demande générale';
       form.reset();
       if (service) service.value = selectedService;
       status.textContent = 'Votre demande a été envoyée. Merci !';
-      document.dispatchEvent(new CustomEvent('tn-quote-sent', {detail:{category:selectedService || ''}}));
+      document.dispatchEvent(new CustomEvent('tn-quote-sent', {detail:{category}}));
     } catch {
       status.textContent = 'Envoi non confirmé. Réessayez ou utilisez WhatsApp.';
     } finally {

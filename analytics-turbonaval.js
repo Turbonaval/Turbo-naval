@@ -6,7 +6,13 @@
   const KEY = 'tn_analytics_consent_v1';
   let enabled = false, loaded = false;
   try { enabled = localStorage.getItem(KEY) === 'yes'; } catch {}
-  const cleanURL = location.origin + location.pathname;
+  // Keep only the two published QR campaigns; never pass arbitrary URL parameters.
+  const query = new URLSearchParams(location.search);
+  const source = query.get('utm_source');
+  const qr = ['storefront','business_card'].includes(source) && query.get('utm_medium') === 'qr' && query.get('utm_campaign') === 'turbonaval';
+  const cleanURL = location.origin + location.pathname + (qr ? '?' + new URLSearchParams({utm_source:source,utm_medium:'qr',utm_campaign:'turbonaval'}) : '');
+  let cleanReferrer = '';
+  try { if(document.referrer){const ref=new URL(document.referrer);cleanReferrer=ref.origin === location.origin ? ref.origin+ref.pathname : ref.origin+'/';} } catch {}
   const categories = new Set(['Vente de turbocompresseurs','Diagnostic et réparation de turbos','Équilibrage statique et dynamique','Microbillage','Décalaminage et nettoyage FAP/CATA','Turbocompresseurs','Pièces de rechange','Demande générale']);
   function gtag(){ window.dataLayer.push(arguments); }
   function start(){
@@ -14,8 +20,8 @@
     loaded = true;
     window.dataLayer = window.dataLayer || [];
     gtag('js', new Date());
-    gtag('config', MEASUREMENT_ID, {send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:cleanURL});
-    gtag('event','page_view',{page_location:cleanURL,page_title:document.title});
+    gtag('config', MEASUREMENT_ID, {send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:cleanURL,page_referrer:cleanReferrer});
+    gtag('event','page_view',{page_location:cleanURL,page_title:document.title,page_referrer:cleanReferrer});
     const script = document.createElement('script');
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(MEASUREMENT_ID);
@@ -59,11 +65,12 @@
       const button=document.createElement('button');button.type='button';button.textContent=label;button.style.cssText='flex:1;font:inherit;font-weight:700;font-size:14px;border:1px solid #10234a;padding:10px;border-radius:6px;cursor:pointer;color:#071630;background:'+(yes?'#f57816':'#fff');
       button.addEventListener('click',()=>{box.remove();consent(yes);});buttons.append(button);
     }
-    box.append(title,msg,buttons);document.body.append(box);
+    const policy=document.createElement('a');policy.href='confidentialite.html';policy.textContent='Politique de confidentialité';policy.style.cssText='display:inline-block;font-size:12px;margin-top:10px;color:#10234a;text-underline-offset:3px';
+    box.append(title,msg,buttons,policy);document.body.append(box);
   }
   document.addEventListener('click',e=>{
     const link=e.target.closest?.('a[href]');
-    if(!link || e.defaultPrevented) return;
+    if(!link || e.defaultPrevented || link.hasAttribute('data-quote-open')) return;
     const href=link.getAttribute('href') || '';
     if(/^tel:/i.test(href)) event('click_phone');
     else if(/^mailto:/i.test(href)) event('click_email');
