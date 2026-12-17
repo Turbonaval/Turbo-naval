@@ -1,13 +1,13 @@
 (() => {
   'use strict';
-  // Insert TURBONAVAL's real GA4 Web Measurement ID here to activate.
-  const MEASUREMENT_ID = '';
+  // TURBONAVAL GA4 web stream.
+  const MEASUREMENT_ID = 'G-TTBNEFEXCL';
   if (!/^G-[A-Z0-9]+$/.test(MEASUREMENT_ID)) return;
   const KEY = 'tn_analytics_consent_v1';
   let enabled = false, loaded = false;
   try { enabled = localStorage.getItem(KEY) === 'yes'; } catch {}
   const cleanURL = location.origin + location.pathname;
-  const categories = new Set(['Vente de turbocompresseurs','Diagnostic et réparation de turbos','Équilibrage statique et dynamique','Microbillage','Décalaminage et nettoyage FAP/CATA','Turbocompresseurs','Pièces de rechange']);
+  const categories = new Set(['Vente de turbocompresseurs','Diagnostic et réparation de turbos','Équilibrage statique et dynamique','Microbillage','Décalaminage et nettoyage FAP/CATA','Turbocompresseurs','Pièces de rechange','Demande générale']);
   function gtag(){ window.dataLayer.push(arguments); }
   function start(){
     if (loaded) return;
